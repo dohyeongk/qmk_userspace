@@ -26,15 +26,15 @@
         "serial": {
             "driver": "vendor",
             "pin": "GP0"
-        }
-     },
+        },
+    },
     "usb": {
         "device_version": "1.0.0",
         "pid": "0x7622",
         "vid": "0xFEED"
     },
     "layouts": {
-        "LAYOUT_split_3x6_3": {
+        "LAYOUT": {
             "layout": [
                 {"matrix": [3, 0], "x": 1, "y": 0.2},
                 {"matrix": [3, 1], "x": 2, "y": 0},
