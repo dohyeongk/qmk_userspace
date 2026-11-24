@@ -82,6 +82,18 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
                             KC_APP,  KC_SPC,  KC_TAB, XXXXXXX, XXXXXXX, XXXXXXX
               ),  
 };
-
-
 // clang-format on
+
+uint16_t get_quick_tap_term(uint16_t keycode, keyrecord_t *record) {
+    switch (keycode) {
+        case GUI_T(KC_A):
+        case ALT_T(KC_S):
+        case CTL_T(KC_D):
+        case CTL_T(KC_K):
+        case ALT_T(KC_L):
+        case GUI_T(KC_SCLN):
+            return 0;
+        default:
+            return QUICK_TAP_TERM;
+    }
+}
