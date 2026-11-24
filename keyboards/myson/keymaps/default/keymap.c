@@ -3,11 +3,11 @@
 
 #include QMK_KEYBOARD_H
 
-#define U_UND KC_UNDO
-#define U_CUT KC_CUT
-#define U_CPY KC_COPY
-#define U_PST KC_PSTE
-#define U_RDO KC_AGIN
+#define U_UND LCTL(KC_Z)
+#define U_CUT LSFT(KC_DEL)
+#define U_CPY LCTL(KC_INS)
+#define U_PST LSFT(KC_INS)
+#define U_RDO LCTL(LSFT(KC_Z))
 
 #define _MED 1
 #define _NAV 2
