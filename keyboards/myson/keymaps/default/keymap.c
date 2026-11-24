@@ -9,12 +9,30 @@
 #define U_PST LSFT(KC_INS)
 #define U_RDO LCTL(LSFT(KC_Z))
 
-#define _MED 1
-#define _NAV 2
-#define _MSE 3
-#define _SYM 4
-#define _NUM 5
-#define _FUN 6
+enum layers {
+    _BASE = 0,
+    _TAP,
+    _MED,
+    _NAV,
+    _MSE,
+    _SYM,
+    _NUM,
+    _FUN,
+};
+
+enum {
+    TD_BOOT,
+};
+
+void td_boot_finished(tap_dance_state_t *state, void *user_data) {
+    if (state->count >= 3) {
+        reset_keyboard();
+    }
+}
+
+tap_dance_action_t tap_dance_actions[] = {
+    [TD_BOOT] = ACTION_TAP_DANCE_FN(td_boot_finished),
+};
 
 #define UL_ESC LT(_MED, KC_ESC)
 #define UL_SPC LT(_NAV, KC_SPC)
@@ -27,11 +45,19 @@
 // clang-format off
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
   // Base
-  [0] = LAYOUT(
+  [_BASE] = LAYOUT(
              KC_Q,        KC_W,        KC_E,        KC_R,   KC_T,    KC_Y,   KC_U,    KC_I,        KC_O,        KC_P,
     UL_ESC,  GUI_T(KC_A), ALT_T(KC_S), CTL_T(KC_D), KC_F,   KC_G,    KC_H,   KC_J,    CTL_T(KC_K), ALT_T(KC_L), GUI_T(KC_SCLN), KC_QUOT,
     KC_LCTL, KC_Z,        KC_X,        KC_C,        KC_V,   KC_B,    KC_N,   KC_M,    KC_COMM,     KC_DOT,      KC_SLSH,        KC_MINS,
                                        UL_TAB,      UL_SPC, KC_LSFT, UL_ENT, UL_BSPC, UL_DEL
+              ),
+
+  // Tap (homerow mods disabled)
+  [_TAP] = LAYOUT(
+             KC_Q, KC_W, KC_E,   KC_R,   KC_T,    KC_Y,   KC_U,    KC_I,    KC_O,   KC_P,
+    UL_ESC,  KC_A, KC_S, KC_D,   KC_F,   KC_G,    KC_H,   KC_J,    KC_K,    KC_L,   KC_SCLN, KC_QUOT,
+    KC_LCTL, KC_Z, KC_X, KC_C,   KC_V,   KC_B,    KC_N,   KC_M,    KC_COMM, KC_DOT, KC_SLSH, KC_MINS,
+                         UL_TAB, UL_SPC, KC_LSFT, UL_ENT, UL_BSPC, UL_DEL
               ),
 
   // Media
@@ -52,10 +78,10 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 
   // Mouse
   [_MSE] = LAYOUT(
-             XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, U_RDO,   U_PST,   U_CPY,   U_CUT,   U_UND,
-    _______, KC_LGUI, KC_LALT, KC_LCTL, KC_LSFT, XXXXXXX, XXXXXXX, MS_LEFT, MS_DOWN, MS_UP,   MS_RGHT, _______,
-    _______, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, MS_WHLL, MS_WHLD, MS_WHLU, MS_WHLR, _______,
-                               XXXXXXX, XXXXXXX, XXXXXXX, MS_BTN2, MS_BTN1, MS_BTN3
+                 XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, U_RDO,   U_PST,   U_CPY,   U_CUT,   U_UND,
+    TD(TD_BOOT), KC_LGUI, KC_LALT, KC_LCTL, KC_LSFT, XXXXXXX, XXXXXXX, MS_LEFT, MS_DOWN, MS_UP,   MS_RGHT, _______,
+    TG(_TAP),    XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, MS_WHLL, MS_WHLD, MS_WHLU, MS_WHLR, _______,
+                                   XXXXXXX, XXXXXXX, XXXXXXX, MS_BTN2, MS_BTN1, MS_BTN3
               ),
 
   // Symbol
@@ -77,9 +103,9 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
   // Fun
   [_FUN] = LAYOUT(
              KC_F12, KC_F7, KC_F8,   KC_F9,   XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,
-    _______, KC_F11, KC_F4, KC_F5,   KC_F6,   XXXXXXX, XXXXXXX, KC_RSFT, KC_RCTL, KC_RALT, KC_RGUI, _______,
-    _______, KC_F10, KC_F1, KC_F2,   KC_F3,   KC_BRK,  XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, _______,
-                            KC_APP,  KC_SPC,  KC_TAB, XXXXXXX, XXXXXXX, XXXXXXX
+    _______, KC_F11, KC_F4, KC_F5,   KC_F6,   XXXXXXX, XXXXXXX, KC_RSFT, KC_RCTL, KC_RALT, KC_RGUI, TD(TD_BOOT),
+    _______, KC_F10, KC_F1, KC_F2,   KC_F3,   KC_BRK,  XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, TG(_TAP),
+                            KC_APP,  KC_SPC,  KC_TAB,  XXXXXXX, XXXXXXX, XXXXXXX
               ),  
 };
 // clang-format on
