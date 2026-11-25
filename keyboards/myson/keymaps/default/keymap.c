@@ -46,10 +46,10 @@ tap_dance_action_t tap_dance_actions[] = {
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
   // Base
   [_BASE] = LAYOUT(
-             KC_Q,        KC_W,        KC_E,        KC_R,    KC_T,    KC_Y,    KC_U,   KC_I,        KC_O,        KC_P,
-    UL_ESC,  GUI_T(KC_A), ALT_T(KC_S), CTL_T(KC_D), KC_F,    KC_G,    KC_H,    KC_J,   CTL_T(KC_K), ALT_T(KC_L), GUI_T(KC_SCLN), KC_QUOT,
-    KC_LCTL, KC_Z,        KC_X,        KC_C,        KC_V,    KC_B,    KC_N,    KC_M,   KC_COMM,     KC_DOT,      KC_SLSH,        KC_MINS,
-                                       UL_TAB,      UL_ENT,  KC_LSFT, UL_BSPC, UL_SPC, UL_DEL
+             KC_Q,        KC_W,        KC_E,        KC_R,        KC_T,    KC_Y,    KC_U,        KC_I,        KC_O,        KC_P,
+    UL_ESC,  GUI_T(KC_A), ALT_T(KC_S), CTL_T(KC_D), SFT_T(KC_F), KC_G,    KC_H,    SFT_T(KC_J), CTL_T(KC_K), ALT_T(KC_L), GUI_T(KC_SCLN), KC_QUOT,
+    KC_LCTL, KC_Z,        KC_X,        KC_C,        KC_V,        KC_B,    KC_N,    KC_M,        KC_COMM,     KC_DOT,      KC_SLSH,        KC_MINS,
+                                       UL_TAB,      UL_ENT,      KC_LSFT, UL_BSPC, UL_SPC,      UL_DEL
               ),
 
   // Tap (homerow mods disabled)
@@ -115,6 +115,8 @@ uint16_t get_quick_tap_term(uint16_t keycode, keyrecord_t *record) {
         case GUI_T(KC_A):
         case ALT_T(KC_S):
         case CTL_T(KC_D):
+        case SFT_T(KC_F):
+        case SFT_T(KC_J):
         case CTL_T(KC_K):
         case ALT_T(KC_L):
         case GUI_T(KC_SCLN):
