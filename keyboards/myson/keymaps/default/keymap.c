@@ -55,10 +55,10 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 
   // Tap (homerow mods disabled)
   [_TAP] = LAYOUT(
-               KC_Q, KC_W, KC_E,   KC_R,   KC_T,    KC_Y,    KC_U,   KC_I,    KC_O,   KC_P,
-    UL_ESC,    KC_A, KC_S, KC_D,   KC_F,   KC_G,    KC_H,    KC_J,   KC_K,    KC_L,   KC_SCLN, KC_QUOT,
-    OSL(_MOD), KC_Z, KC_X, KC_C,   KC_V,   KC_B,    KC_N,    KC_M,   KC_COMM, KC_DOT, KC_SLSH, KC_MINS,
-                           UL_TAB, UL_ENT, KC_LSFT, UL_BSPC, UL_SPC, UL_DEL
+              KC_Q, KC_W, KC_E,   KC_R,   KC_T,    KC_Y,    KC_U,   KC_I,    KC_O,   KC_P,
+    UL_ESC,   KC_A, KC_S, KC_D,   KC_F,   KC_G,    KC_H,    KC_J,   KC_K,    KC_L,   KC_SCLN, KC_QUOT,
+    MO(_MOD), KC_Z, KC_X, KC_C,   KC_V,   KC_B,    KC_N,    KC_M,   KC_COMM, KC_DOT, KC_SLSH, KC_MINS,
+                          UL_TAB, UL_ENT, KC_LSFT, UL_BSPC, UL_SPC, UL_DEL
               ),
 
   // One-shot mods
@@ -138,13 +138,9 @@ uint16_t get_quick_tap_term(uint16_t keycode, keyrecord_t *record) {
 bool process_record_user(uint16_t keycode, keyrecord_t *record) {
     if (record->event.pressed) {
         bool is_esc = (keycode == KC_ESC) || (keycode == UL_ESC && record->tap.count > 0);
-        if (is_esc && (get_oneshot_mods() || get_oneshot_locked_mods() || is_oneshot_layer_active())) {
+        if (is_esc && (get_oneshot_mods() || get_oneshot_locked_mods())) {
             clear_oneshot_mods();
             clear_oneshot_locked_mods();
-            if (is_oneshot_layer_active()) {
-                layer_off(get_oneshot_layer());
-                reset_oneshot_layer();
-            }
             return false;
         }
     }
