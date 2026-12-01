@@ -12,6 +12,7 @@ parse_config:
       t: BOOT
       h: 3x tap
     "AC_TOGG": "AC\nTOGG"
+    "SENTENCE_CASE_TOGGLE": "SC\nTOGG"
     "MS_LEFT": "Ms ←"
     "MS_DOWN": "Ms ↓"
     "MS_UP": "Ms ↑"
