@@ -16,7 +16,11 @@
 
 ## Build
 - Compile with `qmk compile -kb myson -km default` (not bare `make myson:default`, since `arm-none-eabi-gcc` is in `~/.local/share/qmk/bin` and added to `PATH` by `qmk`), producing gitignored `myson_default.uf2`.
-- Regenerate `keyboards/myson/keymap.svg` and `keyboards/myson/keymap.png` from `keyboard.json` and `keymaps/default/keymap.c` by running `./keyboards/myson/draw_keymap.py`.
+
+## Layout Image
+- Regenerate `keyboards/myson/keymap.svg` and `keyboards/myson/keymap.png` whenever `keymaps/default/keymap.c` or `keyboard.json` changes by running `./keyboards/myson/draw_keymap.py` from the repo root (uses `qmk c2json`, `keymap-drawer`, and `inkscape`).
+- To customize display labels for new tap-dance, macro, or special keycodes, add entries to `parse_config.raw_binding_map` in `keyboards/myson/keymap_drawer.config.yaml` using the raw QMK keycode string (avoid `qmk_keycode_map`, which replaces built-in symbol defaults).
+- Visually verify `keyboards/myson/keymap.png` after regenerating and commit both `keymap.svg` and `keymap.png`.
 
 ## Layout Conventions
 - Based on the Miryoku layout, adapted with a dedicated Shift key on a thumb key.
