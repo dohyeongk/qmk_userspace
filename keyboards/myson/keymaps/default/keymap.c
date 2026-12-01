@@ -63,49 +63,49 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 
   // One-shot mods
   [_MOD] = LAYOUT(
-             _______,       _______,       _______,       _______,       _______, _______, _______,       _______,       _______,       _______,
-    KC_ESC,  OSM(MOD_LGUI), OSM(MOD_LALT), OSM(MOD_LCTL), OSM(MOD_LSFT), _______, _______, OSM(MOD_LSFT), OSM(MOD_LCTL), OSM(MOD_LALT), OSM(MOD_LGUI), _______,
-    _______, _______,       _______,       _______,       _______,       _______, _______, _______,       _______,       _______,       _______,       _______,
-                                           _______,       _______,       _______, _______, _______,       _______
+             XXXXXXX,       XXXXXXX,       XXXXXXX,       XXXXXXX,       XXXXXXX, XXXXXXX, XXXXXXX,       XXXXXXX,       XXXXXXX,       XXXXXXX,
+    KC_ESC,  OSM(MOD_LGUI), OSM(MOD_LALT), OSM(MOD_LCTL), OSM(MOD_LSFT), XXXXXXX, XXXXXXX, OSM(MOD_LSFT), OSM(MOD_LCTL), OSM(MOD_LALT), OSM(MOD_LGUI), XXXXXXX,
+    XXXXXXX, XXXXXXX,       XXXXXXX,       XXXXXXX,       XXXXXXX,       XXXXXXX, XXXXXXX, XXXXXXX,       XXXXXXX,       XXXXXXX,       XXXXXXX,       XXXXXXX,
+                                           XXXXXXX,       XXXXXXX,       XXXXXXX, XXXXXXX, XXXXXXX,       XXXXXXX
               ),
 
   // Media
   [_MED] = LAYOUT(
              XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, HYPR(KC_L), HYPR(KC_T), HYPR(KC_C), HYPR(KC_E), XXXXXXX,
-    _______, KC_LGUI, KC_LALT, KC_LCTL, KC_LSFT, XXXXXXX, HYPR(KC_A), KC_MPRV,    KC_VOLD,    KC_VOLU,    KC_MNXT, _______,
-    _______, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,    XXXXXXX,    KC_BRID,    KC_BRIU,    XXXXXXX, _______,
+    XXXXXXX, KC_LGUI, KC_LALT, KC_LCTL, KC_LSFT, XXXXXXX, HYPR(KC_A), KC_MPRV,    KC_VOLD,    KC_VOLU,    KC_MNXT, XXXXXXX,
+    XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,    XXXXXXX,    KC_BRID,    KC_BRIU,    XXXXXXX, XXXXXXX,
                                XXXXXXX, XXXXXXX, XXXXXXX, KC_MSTP,    KC_MPLY,    KC_MUTE
               ),
   
   // Nav
   [_NAV] = LAYOUT(
              U_UND,   U_CUT,   U_CPY,   U_PST,   U_RDO,   U_RDO,   U_PST,   U_CPY,   U_CUT,   U_UND,
-    _______, KC_LGUI, KC_LALT, KC_LCTL, KC_LSFT, XXXXXXX, XXXXXXX, KC_LEFT, KC_DOWN, KC_UP,   KC_RGHT, _______,
-    _______, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, KC_INS,  KC_HOME, KC_PGDN, KC_PGUP, KC_END,  _______,
+    XXXXXXX, KC_LGUI, KC_LALT, KC_LCTL, KC_LSFT, XXXXXXX, XXXXXXX, KC_LEFT, KC_DOWN, KC_UP,   KC_RGHT, XXXXXXX,
+    XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, KC_INS,  KC_HOME, KC_PGDN, KC_PGUP, KC_END,  XXXXXXX,
                                XXXXXXX, XXXXXXX, XXXXXXX, KC_ENT,  KC_BSPC, KC_DEL
               ),
 
   // Mouse
   [_MSE] = LAYOUT(
                  XXXXXXX, XXXXXXX, MS_ACL0, MS_ACL2, XXXXXXX, U_RDO,   U_PST,   U_CPY,   U_CUT,   U_UND,
-    TD(TD_BOOT), KC_LGUI, KC_LALT, KC_LCTL, KC_LSFT, XXXXXXX, MS_BTN4, MS_LEFT, MS_DOWN, MS_UP,   MS_RGHT, _______,
-    TG(_TAP),    XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, MS_BTN5, MS_WHLL, MS_WHLD, MS_WHLU, MS_WHLR, _______,
+    TD(TD_BOOT), KC_LGUI, KC_LALT, KC_LCTL, KC_LSFT, XXXXXXX, MS_BTN4, MS_LEFT, MS_DOWN, MS_UP,   MS_RGHT, XXXXXXX,
+    TG(_TAP),    XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, MS_BTN5, MS_WHLL, MS_WHLD, MS_WHLU, MS_WHLR, XXXXXXX,
                                    XXXXXXX, XXXXXXX, XXXXXXX, MS_BTN2, MS_BTN1, MS_BTN3
               ),
 
   // Symbol
   [_SYM] = LAYOUT(
              KC_LCBR, KC_AMPR, KC_ASTR, KC_LPRN, KC_RCBR, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,
-    _______, KC_COLN, KC_DLR,  KC_PERC, KC_CIRC, KC_PLUS, XXXXXXX, KC_RSFT, KC_RCTL, KC_RALT, KC_RGUI, _______,
-    _______, KC_TILD, KC_EXLM, KC_AT,   KC_HASH, KC_PIPE, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, _______,
+    XXXXXXX, KC_COLN, KC_DLR,  KC_PERC, KC_CIRC, KC_PLUS, XXXXXXX, KC_RSFT, KC_RCTL, KC_RALT, KC_RGUI, XXXXXXX,
+    XXXXXXX, KC_TILD, KC_EXLM, KC_AT,   KC_HASH, KC_PIPE, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,
                                KC_LPRN, KC_RPRN, KC_UNDS, XXXXXXX, XXXXXXX, XXXXXXX
               ),
   
   // Number
   [_NUM] = LAYOUT(
              KC_LBRC, KC_7, KC_8,   KC_9, KC_RBRC, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,
-    _______, KC_SCLN, KC_4, KC_5,   KC_6, KC_EQL,  XXXXXXX, KC_RSFT, KC_RCTL, KC_RALT, KC_RGUI, _______,
-    _______, KC_GRV,  KC_1, KC_2,   KC_3, KC_BSLS, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, _______,
+    XXXXXXX, KC_SCLN, KC_4, KC_5,   KC_6, KC_EQL,  XXXXXXX, KC_RSFT, KC_RCTL, KC_RALT, KC_RGUI, XXXXXXX,
+    XXXXXXX, KC_GRV,  KC_1, KC_2,   KC_3, KC_BSLS, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,
                             KC_DOT, KC_0, KC_MINS, XXXXXXX, XXXXXXX, XXXXXXX
               ),
 
