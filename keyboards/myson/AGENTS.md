@@ -14,7 +14,10 @@
 - **Keyboard**: `myson` (custom split 40-key keyboard, `promicro_rp2040`, `EE_HANDS`).
 - **Physical layout**: 20 keys per half — 3x5 column-staggered main grid, 2 extra outer pinky keys (home and bottom rows), and 3 thumb keys.
 
+## Build
+- Compile with `qmk compile -kb myson -km default` (not bare `make myson:default`, since `arm-none-eabi-gcc` is in `~/.local/share/qmk/bin` and added to `PATH` by `qmk`), producing gitignored `myson_default.uf2`.
+
 ## Layout Conventions
 - Based on the Miryoku layout, adapted with a dedicated Shift key on a thumb key.
-- Includes a `_TAP` layer with homerow mods disabled.
+- `_BASE` and `_TAP` mirror each other (with/without homerow mods); keep them in sync and update `get_quick_tap_term()` in `keymaps/default/keymap.c` whenever `_BASE` homerow mod-tap keys change.
 - Includes `QK_BOOT` on a secondary layer (accessible on each half) with Tap Dance protection against accidental resets.
