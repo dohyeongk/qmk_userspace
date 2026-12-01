@@ -16,6 +16,7 @@
 
 ## Build
 - Compile with `qmk compile -kb myson -km default` (not bare `make myson:default`, since `arm-none-eabi-gcc` is in `~/.local/share/qmk/bin` and added to `PATH` by `qmk`), producing gitignored `myson_default.uf2`.
+- Regenerate `keyboards/myson/keymap.svg` and `keyboards/myson/keymap.png` from `keyboard.json` and `keymaps/default/keymap.c` by running `./keyboards/myson/draw_keymap.py`.
 
 ## Layout Conventions
 - Based on the Miryoku layout, adapted with a dedicated Shift key on a thumb key.

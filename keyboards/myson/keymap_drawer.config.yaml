@@ -1,0 +1,42 @@
+draw_config:
+  n_columns: 3
+  dark_mode: false
+  outer_pad_w: 30
+  outer_pad_h: 48
+  shrink_wide_legends: 6
+
+parse_config:
+  sticky_label: OSM
+  raw_binding_map:
+    "TD(TD_BOOT)":
+      t: BOOT
+      h: 3x tap
+    "AC_TOGG": "AC\nTOGG"
+    "MS_LEFT": "Ms ←"
+    "MS_DOWN": "Ms ↓"
+    "MS_UP": "Ms ↑"
+    "MS_RGHT": "Ms →"
+    "MS_WHLL": "Whl ←"
+    "MS_WHLD": "Whl ↓"
+    "MS_WHLU": "Whl ↑"
+    "MS_WHLR": "Whl →"
+    "MS_BTN1": LClick
+    "MS_BTN2": RClick
+    "MS_BTN3": MClick
+    "MS_BTN4": Back
+    "MS_BTN5": Fwd
+    "MS_ACL0": Slow
+    "MS_ACL2": Fast
+    "KC_MPRV": Prev
+    "KC_VOLD": Vol-
+    "KC_VOLU": Vol+
+    "KC_MNXT": Next
+    "KC_BRID": Bri-
+    "KC_BRIU": Bri+
+    "KC_MSTP": Stop
+    "KC_MPLY": Play
+    "KC_MUTE": Mute
+    "KC_LEFT": "←"
+    "KC_DOWN": "↓"
+    "KC_UP": "↑"
+    "KC_RGHT": "→"
