@@ -47,10 +47,10 @@ tap_dance_action_t tap_dance_actions[] = {
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
   // Base
   [_BASE] = LAYOUT(
-             KC_Q,        KC_W,        KC_F,        KC_P,        KC_B,          KC_J,    KC_L,        KC_U,        KC_Y,        KC_SCLN,
-    UL_ESC,  GUI_T(KC_A), ALT_T(KC_R), CTL_T(KC_S), SFT_T(KC_T), KC_G,          KC_M,    SFT_T(KC_N), CTL_T(KC_E), ALT_T(KC_I), GUI_T(KC_O), KC_QUOT,
-    KC_LCTL, KC_Z,        KC_X,        KC_C,        KC_D,        KC_V,          KC_K,    KC_H,        KC_COMM,     KC_DOT,      KC_SLSH,     KC_MINS,
-                                       UL_DEL,      UL_BSPC,     OSM(MOD_LSFT), UL_ENT,  UL_SPC,      UL_TAB
+              KC_Q,        KC_W,        KC_F,        KC_P,        KC_B,          KC_J,    KC_L,        KC_U,        KC_Y,        KC_SCLN,
+    UL_ESC,   GUI_T(KC_A), ALT_T(KC_R), CTL_T(KC_S), SFT_T(KC_T), KC_G,          KC_M,    SFT_T(KC_N), CTL_T(KC_E), ALT_T(KC_I), GUI_T(KC_O), KC_QUOT,
+    MO(_MOD), KC_Z,        KC_X,        KC_C,        KC_D,        KC_V,          KC_K,    KC_H,        KC_COMM,     KC_DOT,      KC_SLSH,     KC_MINS,
+                                        UL_DEL,      UL_BSPC,     OSM(MOD_LSFT), UL_ENT,  UL_SPC,      UL_TAB
               ),
 
   // Tap (homerow mods disabled)
