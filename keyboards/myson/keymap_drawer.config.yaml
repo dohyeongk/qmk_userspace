@@ -41,3 +41,4 @@ parse_config:
     "KC_DOWN": "↓"
     "KC_UP": "↑"
     "KC_RGHT": "→"
+    "KC_LNG1": "Hangul"

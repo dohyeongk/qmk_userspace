@@ -12,6 +12,7 @@
 enum layers {
     _BASE = 0,
     _TAP,
+    _QWERTY,
     _MOD,
     _MED,
     _NAV,
@@ -61,6 +62,14 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
                           UL_DEL, UL_BSPC, OSM(MOD_LSFT), UL_ENT, UL_SPC, UL_TAB
               ),
 
+  // QWERTY (homerow mods disabled, e.g. for Korean)
+  [_QWERTY] = LAYOUT(
+              KC_Q, KC_W, KC_E,   KC_R,    KC_T,          KC_Y,   KC_U,   KC_I,    KC_O,    KC_P,
+    UL_ESC,   KC_A, KC_S, KC_D,   KC_F,    KC_G,          KC_H,   KC_J,   KC_K,    KC_L,    KC_SCLN, KC_QUOT,
+    MO(_MOD), KC_Z, KC_X, KC_C,   KC_V,    KC_B,          KC_N,   KC_M,   KC_COMM, KC_DOT,  KC_SLSH, KC_MINS,
+                          UL_DEL, UL_BSPC, OSM(MOD_LSFT), UL_ENT, UL_SPC, UL_TAB
+              ),
+
   // One-shot mods
   [_MOD] = LAYOUT(
              XXXXXXX,       XXXXXXX,       XXXXXXX,       XXXXXXX,       XXXXXXX, XXXXXXX, XXXXXXX,       XXXXXXX,       XXXXXXX,       XXXXXXX,
@@ -80,17 +89,17 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
   // Nav
   [_NAV] = LAYOUT(
              U_UND,   U_CUT,   U_CPY,   U_PST,   U_RDO,   U_RDO,   U_PST,   U_CPY,   U_CUT,   U_UND,
-    XXXXXXX, KC_LGUI, KC_LALT, KC_LCTL, KC_LSFT, XXXXXXX, XXXXXXX, KC_LEFT, KC_DOWN, KC_UP,   KC_RGHT, XXXXXXX,
+    XXXXXXX, KC_LGUI, KC_LALT, KC_LCTL, KC_LSFT, XXXXXXX, KC_LNG1, KC_LEFT, KC_DOWN, KC_UP,   KC_RGHT, XXXXXXX,
     XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, KC_INS,  KC_HOME, KC_PGDN, KC_PGUP, KC_END,  XXXXXXX,
                                XXXXXXX, XXXXXXX, XXXXXXX, KC_ENT,  KC_BSPC, KC_DEL
               ),
 
   // Mouse
   [_MSE] = LAYOUT(
-                 XXXXXXX, XXXXXXX, MS_ACL0, MS_ACL2, XXXXXXX, U_RDO,   U_PST,   U_CPY,   U_CUT,   U_UND,
-    TD(TD_BOOT), KC_LGUI, KC_LALT, KC_LCTL, KC_LSFT, XXXXXXX, MS_BTN4, MS_LEFT, MS_DOWN, MS_UP,   MS_RGHT, XXXXXXX,
-    TG(_TAP),    XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, MS_BTN5, MS_WHLL, MS_WHLD, MS_WHLU, MS_WHLR, XXXXXXX,
-                                   XXXXXXX, XXXXXXX, XXXXXXX, MS_BTN2, MS_BTN1, MS_BTN3
+                 XXXXXXX,     XXXXXXX,     MS_ACL0, MS_ACL2, XXXXXXX, U_RDO,   U_PST,   U_CPY,   U_CUT,   U_UND,
+    TD(TD_BOOT), KC_LGUI,     KC_LALT,     KC_LCTL, KC_LSFT, XXXXXXX, MS_BTN4, MS_LEFT, MS_DOWN, MS_UP,   MS_RGHT, XXXXXXX,
+    TG(_TAP),    TG(_QWERTY), XXXXXXX,     XXXXXXX, XXXXXXX, XXXXXXX, MS_BTN5, MS_WHLL, MS_WHLD, MS_WHLU, MS_WHLR, XXXXXXX,
+                                           XXXXXXX, XXXXXXX, XXXXXXX, MS_BTN2, MS_BTN1, MS_BTN3
               ),
 
   // Symbol
@@ -111,9 +120,9 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 
   // Fun
   [_FUN] = LAYOUT(
-                          KC_F12, KC_F7, KC_F8,   KC_F9,   XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,
-    SENTENCE_CASE_TOGGLE, KC_F11, KC_F4, KC_F5,   KC_F6,   XXXXXXX, XXXXXXX, KC_RSFT, KC_RCTL, KC_RALT, KC_RGUI, TD(TD_BOOT),
-    AC_TOGG,              KC_F10, KC_F1, KC_F2,   KC_F3,   KC_BRK,  XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, TG(_TAP),
+                          KC_F12, KC_F7, KC_F8,   KC_F9,   XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,     XXXXXXX,
+    SENTENCE_CASE_TOGGLE, KC_F11, KC_F4, KC_F5,   KC_F6,   XXXXXXX, XXXXXXX, KC_RSFT, KC_RCTL, KC_RALT,     KC_RGUI,     TD(TD_BOOT),
+    AC_TOGG,              KC_F10, KC_F1, KC_F2,   KC_F3,   KC_BRK,  XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,     TG(_QWERTY), TG(_TAP),
                                          KC_APP,  KC_SPC,  KC_TAB,  XXXXXXX, XXXXXXX, XXXXXXX
               ),  
 };
@@ -143,6 +152,21 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
             clear_oneshot_locked_mods();
             return false;
         }
+    }
+    return true;
+}
+
+bool apply_autocorrect(uint8_t backspaces, const char *str, char *typo, char *correct) {
+    return !layer_state_is(_QWERTY);
+}
+
+bool sentence_case_check_ending(const uint16_t *buffer) {
+    if (layer_state_is(_QWERTY)) {
+        return false;
+    }
+    if (SENTENCE_CASE_JUST_TYPED(KC_SPC, KC_V, KC_S, KC_DOT) ||
+        SENTENCE_CASE_JUST_TYPED(KC_SPC, KC_E, KC_T, KC_C, KC_DOT)) {
+        return false;
     }
     return true;
 }
