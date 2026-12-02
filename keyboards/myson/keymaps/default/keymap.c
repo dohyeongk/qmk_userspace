@@ -22,6 +22,11 @@ enum layers {
     _FUN,
 };
 
+enum custom_keycodes {
+    TG_TAP = SAFE_RANGE,
+    TG_QWERTY,
+};
+
 enum {
     TD_BOOT,
 };
@@ -98,7 +103,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
   [_MSE] = LAYOUT(
                  XXXXXXX,     XXXXXXX,     MS_ACL0, MS_ACL2, XXXXXXX, U_RDO,   U_PST,   U_CPY,   U_CUT,   U_UND,
     TD(TD_BOOT), KC_LGUI,     KC_LALT,     KC_LCTL, KC_LSFT, XXXXXXX, MS_BTN4, MS_LEFT, MS_DOWN, MS_UP,   MS_RGHT, XXXXXXX,
-    TG(_TAP),    TG(_QWERTY), XXXXXXX,     XXXXXXX, XXXXXXX, XXXXXXX, MS_BTN5, MS_WHLL, MS_WHLD, MS_WHLU, MS_WHLR, XXXXXXX,
+    TG_TAP,      TG_QWERTY,   XXXXXXX,     XXXXXXX, XXXXXXX, XXXXXXX, MS_BTN5, MS_WHLL, MS_WHLD, MS_WHLU, MS_WHLR, XXXXXXX,
                                            XXXXXXX, XXXXXXX, XXXXXXX, MS_BTN2, MS_BTN1, MS_BTN3
               ),
 
@@ -122,7 +127,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
   [_FUN] = LAYOUT(
                           KC_F12, KC_F7, KC_F8,   KC_F9,   XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,     XXXXXXX,
     SENTENCE_CASE_TOGGLE, KC_F11, KC_F4, KC_F5,   KC_F6,   XXXXXXX, XXXXXXX, KC_RSFT, KC_RCTL, KC_RALT,     KC_RGUI,     TD(TD_BOOT),
-    AC_TOGG,              KC_F10, KC_F1, KC_F2,   KC_F3,   KC_BRK,  XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,     TG(_QWERTY), TG(_TAP),
+    AC_TOGG,              KC_F10, KC_F1, KC_F2,   KC_F3,   KC_BRK,  XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,     TG_QWERTY,   TG_TAP,
                                          KC_APP,  KC_SPC,  KC_TAB,  XXXXXXX, XXXXXXX, XXXXXXX
               ),  
 };
@@ -146,6 +151,16 @@ uint16_t get_quick_tap_term(uint16_t keycode, keyrecord_t *record) {
 
 bool process_record_user(uint16_t keycode, keyrecord_t *record) {
     if (record->event.pressed) {
+        switch (keycode) {
+            case TG_TAP:
+                layer_off(_QWERTY);
+                layer_invert(_TAP);
+                return false;
+            case TG_QWERTY:
+                layer_off(_TAP);
+                layer_invert(_QWERTY);
+                return false;
+        }
         bool is_esc = (keycode == KC_ESC) || (keycode == UL_ESC && record->tap.count > 0);
         if (is_esc && (get_oneshot_mods() || get_oneshot_locked_mods())) {
             clear_oneshot_mods();

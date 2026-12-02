@@ -42,3 +42,9 @@ parse_config:
     "KC_UP": "↑"
     "KC_RGHT": "→"
     "KC_LNG1": "Hangul"
+    "TG_TAP":
+      t: TAP
+      h: toggle
+    "TG_QWERTY":
+      t: QWERTY
+      h: toggle
